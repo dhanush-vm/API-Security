@@ -1,0 +1,26 @@
+env:
+  contexts:
+    - name: synthetic-lab
+      urls: ["http://127.0.0.1:8765"]
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: passiveScan-config
+    parameters:
+      scanOnlyInScope: true
+  - type: import
+    parameters:
+      type: har
+      # HAR import uses recorded responses by default across add-on versions.
+      fileName: "${SECURITY02_PHASE4_DIR}/lab.har"
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: "${SECURITY02_PHASE4_DIR}"
+      reportFile: zap-passive
+      reportTitle: BrainReef SECURITY-02 passive review
+    sites: ["http://127.0.0.1:8765"]

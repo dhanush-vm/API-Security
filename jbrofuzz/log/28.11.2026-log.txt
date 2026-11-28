@@ -1,0 +1,6 @@
+[28.11.2026 09:19:31] [INFO] External file loaded with 48 fuzzers
+[28.11.2026 09:19:31] [INFO] Adding 5 Zero Fuzzers to the fuzzing Database
+[28.11.2026 09:19:31] [INFO] Database loaded with 53 fuzzers
+[28.11.2026 09:20:38] [INFO] External file loaded with 48 fuzzers
+[28.11.2026 09:20:38] [INFO] Adding 5 Zero Fuzzers to the fuzzing Database
+[28.11.2026 09:20:38] [INFO] Database loaded with 53 fuzzers

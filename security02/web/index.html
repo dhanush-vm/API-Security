@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrainReef | Security Lab</title>
+  <link rel="stylesheet" href="/assets/dashboard.css?v=__ASSET_VERSION__">
+  <script src="/assets/dashboard.js?v=__ASSET_VERSION__" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="#overview" class="brand"><span class="brand-mark" aria-hidden="true">B</span><span>BrainReef<small>Security Lab</small></span></a>
+    <nav aria-label="Dashboard sections">
+      <a href="#overview" class="active"><span aria-hidden="true">▦</span>Overview</a>
+      <a href="#ticket-test"><span aria-hidden="true">✎</span>Try ticket API</a>
+      <a href="#ticket-results"><span aria-hidden="true">✓</span>Ticket results</a>
+      <a href="#history"><span aria-hidden="true">≡</span>Run history</a>
+      <a href="#comparison"><span aria-hidden="true">◫</span>Compare runs</a>
+      <a href="#passive"><span aria-hidden="true">◎</span>Passive review</a>
+    </nav>
+    <div class="sidebar-footer"><span class="signal" aria-hidden="true"></span> Local workspace</div>
+  </aside>
+  <main id="overview">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">SECURITY-02</p>
+        <h1>API Security Dashboard</h1>
+        <p class="muted">Run checks on the support-ticket lab and verify changes between runs.</p>
+      </div>
+      <button id="run" class="primary" type="button">Run checks</button>
+    </header>
+    <p id="activity" class="activity" role="status" aria-live="polite"></p>
+
+    <section class="summary" aria-label="Latest run summary">
+      <div class="metric"><span>Latest run</span><strong id="latest">—</strong><small id="latest-note">Waiting for history</small></div>
+      <div class="metric"><span>Checks passed</span><strong id="passed">—</strong><small>In the latest run</small></div>
+      <div class="metric"><span>Checks needing review</span><strong id="review-count">—</strong><small>Failed or inconclusive</small></div>
+    </section>
+
+    <section class="panel" id="ticket-test">
+      <div class="panel-header">
+        <div><h2>Try the ticket API</h2><p>Enter a title to test an edit as Alice, the owner of sample ticket #1. Each attempt starts with a fresh ticket.</p></div>
+      </div>
+      <form class="compare-form" id="ticket-form">
+        <label class="select-label">New ticket title<input id="ticket-title" type="text" placeholder="e.g. New laptop charger"></label>
+        <button id="ticket-submit" class="primary" type="submit">Test ticket edit</button>
+      </form>
+      <div class="panel-body">
+        <p class="muted">Leave the title blank to check validation.</p>
+        <p id="ticket-activity" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="panel" id="ticket-results" aria-labelledby="ticket-results-heading">
+      <div class="panel-header">
+        <div><h2 id="ticket-results-heading" tabindex="-1">Ticket results</h2><p>The latest manual edit test for sample ticket #1.</p></div>
+        <a class="secondary" href="#ticket-test">Try another edit</a>
+      </div>
+      <div id="ticket-result" class="panel-body" aria-live="polite"><p class="muted">Submit a test in Try ticket API to see its result here.</p></div>
+    </section>
+
+    <section class="panel" id="history">
+      <div class="panel-header">
+        <div><h2>Run history</h2><p>Choose a run to see exactly what each check observed.</p></div>
+        <label class="select-label">Saved run<select id="run-picker" disabled><option>No runs available</option></select></label>
+      </div>
+      <div id="run-detail" class="panel-body" aria-live="polite"><p class="muted">Loading saved runs…</p></div>
+    </section>
+
+    <section class="panel" id="comparison">
+      <div class="panel-header">
+        <div><h2>Compare runs</h2><p>See what changed between the baseline and verification.</p></div>
+        <button id="demo" class="secondary" type="button">Show remediation demo</button>
+      </div>
+      <form id="compare-form" class="compare-form">
+        <label class="select-label">Baseline<select id="before" disabled></select></label>
+        <label class="select-label">Verification<select id="after" disabled></select></label>
+        <button id="compare" class="secondary" type="submit" disabled>Compare saved runs</button>
+      </form>
+      <div id="compare-detail" class="panel-body" aria-live="polite"><p class="muted">Loading the remediation demo…</p></div>
+    </section>
+
+    <section class="panel" id="passive">
+      <div class="panel-header">
+        <div><h2>Passive ZAP review</h2><p>Evidence from previously recorded lab responses.</p></div>
+        <a id="raw-zap" class="secondary" href="/api/passive/report" hidden>Download raw report</a>
+      </div>
+      <div id="passive-detail" class="panel-body"><p class="muted">Loading the saved review…</p></div>
+    </section>
+  </main>
+</body>
+</html>

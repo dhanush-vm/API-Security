@@ -1,0 +1,5 @@
+fastapi==0.136.0
+starlette==1.10.0
+httpx2==2.16.2
+pytest==9.0.2
+uvicorn==0.41.0
